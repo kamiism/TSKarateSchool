@@ -13,4 +13,10 @@ staffRouter.post(
   asyncHandler(staffController.addStudent),
 );
 
+staffRouter.get(
+  "/students",
+  verifyStaffJwt,
+  asyncHandler(staffController.fetchStudents),
+);
+
 export default staffRouter;
