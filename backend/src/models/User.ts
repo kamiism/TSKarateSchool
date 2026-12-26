@@ -69,12 +69,12 @@ const addressSchema = new mongoose.Schema<IAddress>(
   {
     address: {
       type: String,
-      required: true,
+      // required: true,
       trim: true,
     },
     pinCode: {
       type: Number,
-      required: true,
+      // required: true,
     },
   },
   { _id: false },
@@ -84,7 +84,7 @@ const disabilitySchema = new mongoose.Schema<IDisability>(
   {
     hasDisability: {
       type: Boolean,
-      required: true,
+      // required: true,
       default: false,
     },
     description: {
@@ -115,15 +115,15 @@ const userSchema = new mongoose.Schema<IUser>(
     },
     dob: {
       type: String,
-      required: true,
+      // required: true,
     },
     age: {
       type: Number,
-      required: false,
+      // required: false,
     },
     sex: {
       type: String,
-      required: true,
+      // required: true,
       enum: ["male", "female", "others"],
     },
 
@@ -144,49 +144,50 @@ const userSchema = new mongoose.Schema<IUser>(
 
     fatherName: {
       type: String,
-      required: true,
+      // required: true,
       trim: true,
     },
 
     motherName: {
       type: String,
-      required: true,
+      // required: true,
       trim: true,
     },
 
     email: {
       type: String,
-      required: true,
+      // required: true,
       trim: true,
       lowercase: true,
       unique: true,
       index: true,
+      sparse: true,
     },
 
     phoneNumber: {
       type: String,
-      required: true,
+      // required: true,
       trim: true,
     },
 
     postalAddress: {
       type: addressSchema,
-      required: true,
+      // required: true,
     },
 
     permanentAddress: {
       type: addressSchema,
-      required: true,
+      // required: true,
     },
 
     height: {
       type: Number,
-      required: true,
+      // required: true,
     },
 
     weight: {
       type: Number,
-      required: true,
+      // required: true,
     },
 
     disability: {
@@ -203,15 +204,16 @@ const userSchema = new mongoose.Schema<IUser>(
 
     username: {
       type: String,
-      required: true,
+      // required: true,
       unique: true,
       trim: true,
       index: true,
+      sparse: true,
     },
 
     password: {
       type: String,
-      required: true,
+      // required: true,
     },
     refreshToken: {
       type: String,
@@ -220,6 +222,7 @@ const userSchema = new mongoose.Schema<IUser>(
     mode: {
       type: String,
       enum: ["offline", "hybrid"],
+      default: "offline",
     },
     isVerified: {
       type: Boolean,
